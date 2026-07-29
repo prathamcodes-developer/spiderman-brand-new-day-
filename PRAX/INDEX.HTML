@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spider‑Man — Brand New Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="A creative interactive site celebrating Spider‑Man: Brand New Day — visuals, comic gallery, timeline, quiz, and Easter eggs.">
+</head>
+<body>
+  <canvas id="webCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="logo">SPIDER‑DAY</div>
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#characters">Characters</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <button id="muteBtn" aria-pressed="false" title="Toggle sound">🔊</button>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="parallax-layer bg-layer" data-speed="0.2"></div>
+      <div class="parallax-layer mid-layer" data-speed="0.5"></div>
+      <div class="hero-content">
+        <h1>Brand New Day</h1>
+        <p class="tagline">A fresh chapter. A new swing. Interactive comic experience.</p>
+        <div class="cta">
+          <a class="btn" href="#gallery">Explore the Comics</a>
+          <a class="btn ghost" href="#quiz">Test Your Knowledge</a>
+        </div>
+      </div>
+      <div id="swinger" aria-hidden="true" class="swinger"></div>
+    </section>
+
+    <section id="gallery" class="panel gallery">
+      <h2>Comic Panels</h2>
+      <div class="carousel">
+        <button class="carousel-btn prev" aria-label="Previous panel">‹</button>
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Replace src with real images in assets/ -->
+          <figure class="panel"><img src="assets/panel1.jpg" alt="Panel 1 — Spider-Man swinging"></figure>
+          <figure class="panel"><img src="assets/panel2.jpg" alt="Panel 2 — City skyline"></figure>
+          <figure class="panel"><img src="assets/panel3.jpg" alt="Panel 3 — Close up"></figure>
+        </div>
+        <button class="carousel-btn next" aria-label="Next panel">›</button>
+      </div>
+    </section>
+
+    <section id="timeline" class="panel timeline">
+      <h2>Brand New Day Timeline</h2>
+      <ol class="timeline-list">
+        <li><strong>Day 1:</strong> Rebooted start — Parker learns new balance.</li>
+        <li><strong>Day 7:</strong> New rogues and new allies arrive.</li>
+        <li><strong>Day 30:</strong> City-wide stakeout — consequences unravel.</li>
+      </ol>
+    </section>
+
+    <section id="characters" class="panel characters">
+      <h2>Characters</h2>
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/spiderman.png" alt="Spider-Man">
+              <h3>Spider‑Man</h3>
+            </div>
+            <div class="card-back">
+              <p>Peter Parker — quick-witted, agile, responsibility-driven.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/ally.png" alt="Ally">
+              <h3>Ally</h3>
+            </div>
+            <div class="card-back">
+              <p>New supporting character — tech-savvy and resourceful.</p>
+            </div>
+          </div>
+        </article>
+        <!-- Add more cards -->
+      </div>
+    </section>
+
+    <section id="quiz" class="panel quiz">
+      <h2>Quick Quiz — How well do you know Brand New Day?</h2>
+      <div id="quizContainer" class="quiz-container">
+        <div id="question">Question loading…</div>
+        <div id="choices" class="choices"></div>
+        <button id="nextQ" class="btn">Next</button>
+        <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Created with ❤️ — swap assets in /assets to personalize. Konami code unlocks a surprise suit.</p>
+      <small>Deploy: drag folder to GitHub repository and enable Pages on main branch.</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

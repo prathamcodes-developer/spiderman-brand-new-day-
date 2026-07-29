@@ -1,0 +1,99 @@
+:root{
+  --bg:#0b1020;
+  --accent:#e22b2b;
+  --muted:#cfd8dc;
+  --glass: rgba(255,255,255,0.06);
+  --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  --font-sans: "Roboto",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  --font-display: "Bangers",cursive;
+  --max-width:1100px;
+  --transition:300ms ease;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:radial-gradient(circle at 10% 20%, #102035 0%, var(--bg) 40%);
+  color:var(--muted);
+  font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Canvas web-trail sits behind everything with pointer-events none */
+#webCanvas{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+}
+
+/* Header */
+.site-header{
+  position:fixed; top:0; left:0; right:0; display:flex; gap:1rem; align-items:center;
+  justify-content:space-between; padding:0.8rem 1.25rem; z-index:40;
+  background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.12));
+  backdrop-filter: blur(6px);
+}
+.logo{font-family:var(--font-display); font-size:1.25rem; color:var(--accent); letter-spacing:1px}
+.nav a{color:var(--muted); text-decoration:none; margin:0 0.5rem}
+#muteBtn{background:transparent;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;min-height:85vh;display:flex;align-items:center;justify-content:center;padding:6rem 1rem 4rem;z-index:10;overflow:hidden}
+.hero .parallax-layer{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:cover;opacity:0.18;filter:grayscale(10%)}
+.bg-layer{background-image:linear-gradient(90deg,#071426 0%, rgba(2,8,24,0.5) 100%)}
+.mid-layer{background-image:url('assets/skyline.png'); background-size: cover; opacity:0.25; transform-origin:center}
+.hero-content{position:relative;z-index:12;text-align:center;max-width:var(--max-width);margin:0 auto}
+.hero h1{font-family:var(--font-display); font-size:4.2rem; color:var(--accent); margin:0}
+.tagline{margin-top:0.5rem;color:#e6eef5;opacity:0.9}
+.cta{margin-top:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:white;padding:0.6rem 1rem;border-radius:8px;text-decoration:none;margin:0 0.3rem;transition:transform var(--transition)}
+.btn:hover{transform:translateY(-4px)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+/* Swinger (animated Spider-Man silhouette) */
+.swinger{
+  position:absolute; right:12%; top:22%; width:160px; height:220px; z-index:11;
+  background-image: url('assets/silhouette.png'); background-size:contain; background-repeat:no-repeat;
+  transform-origin:top center; animation:swing 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+}
+@keyframes swing{
+  0%{transform:rotate(-10deg)}
+  50%{transform:rotate(10deg)}
+  100%{transform:rotate(-10deg)}
+}
+
+/* Panels */
+.panel{padding:3rem 1rem; max-width:var(--max-width); margin:0 auto; position:relative; z-index:5}
+.gallery .carousel{display:flex;align-items:center;gap:1rem;overflow:hidden;position:relative}
+.carousel-track{display:flex;gap:1rem; transition:transform 500ms ease}
+.panel img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.carousel-btn{background:var(--glass);border:0;color:var(--muted);padding:0.6rem 0.9rem;border-radius:8px;cursor:pointer}
+
+/* Timeline */
+.timeline-list{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.timeline-list li{background:var(--card-bg);padding:1rem;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{perspective:1200px;cursor:pointer}
+.card-inner{transition:transform 500ms;transform-style:preserve-3d;position:relative}
+.card:focus .card-inner,.card:hover .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:relative;border-radius:10px;backface-visibility:hidden;overflow:hidden;min-height:260px;background:var(--card-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+.card-back{position:absolute;inset:0;transform:rotateY(180deg);padding:1.25rem;color:var(--muted)}
+
+/* Quiz */
+.quiz-container{max-width:720px;margin:0 auto;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.3));padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+.choices{display:flex;flex-direction:column;gap:0.6rem;margin-top:0.8rem}
+.choice-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:0.6rem;border-radius:8px;color:var(--muted);cursor:pointer;text-align:left}
+.choice-btn.correct{border-color:limegreen;background:linear-gradient(90deg, rgba(0,255,0,0.06), transparent)}
+.choice-btn.wrong{border-color:#ff6b6b;background:linear-gradient(90deg, rgba(255,80,80,0.06), transparent)}
+
+/* Footer */
+.site-footer{padding:2rem 1rem;text-align:center;color:#97aabd}
+
+/* Responsive tweaks */
+@media (max-width:720px){
+  .hero h1{font-size:2.6rem}
+  .swinger{display:none}
+}
